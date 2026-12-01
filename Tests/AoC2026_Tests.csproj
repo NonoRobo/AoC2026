@@ -15,12 +15,21 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Sources\AoC2025.csproj" />
+    <ProjectReference Include="..\Sources\AoC2026.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Data\Days\*">
+    <None Update="Data\Days\**">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Data\Days\01.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Data\Samples\01.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 </Project>

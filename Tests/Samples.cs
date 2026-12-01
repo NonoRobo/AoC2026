@@ -32,11 +32,11 @@ namespace AoC2026_Tests
             Assert.That(work, Is.EqualTo(expectedResult), $"Two Stars returned {work}, expected {expectedResult}.");
         }
 
-        //[Test]
-        //public void Sample02()
-        //{
-        //    TestOneStar(new AoC2025.Workers.Day02.ProductIdWorker(), GetSamplePath(2), 1227775554);
-        //    TestTwoStars(new AoC2025.Workers.Day02.ProductIdWorker(), GetSamplePath(2), 4174379265);
-        //}
+        [Test]
+        public void Sample01()
+        {
+            TestOneStar(new AoC2026.Workers.Day01(), GetSamplePath(1), 186276);
+            //TestTwoStars(new AoC2026.Workers.Day01(), GetSamplePath(2), 4174379265);
+        }
     }
 }
