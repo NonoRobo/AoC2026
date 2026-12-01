@@ -36,7 +36,7 @@ namespace AoC2026_Tests
         public void Sample01()
         {
             TestOneStar(new AoC2026.Workers.Day01(), GetSamplePath(1), 186276);
-            //TestTwoStars(new AoC2026.Workers.Day01(), GetSamplePath(2), 4174379265);
+            TestTwoStars(new AoC2026.Workers.Day01(), GetSamplePath(1), 193050);
         }
     }
 }

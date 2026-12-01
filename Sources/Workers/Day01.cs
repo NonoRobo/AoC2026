@@ -1,4 +1,5 @@
-﻿using AoCTools.Workers;
+﻿using AoCTools.Loggers;
+using AoCTools.Workers;
 
 namespace AoC2026.Workers
 {
@@ -24,7 +25,22 @@ namespace AoC2026.Workers
                 .Take(3)
                 .ToList();
 
-            return counts.Aggregate(1L, (acc, x) => acc * x.Key);
+            var id = counts.Aggregate(1L, (acc, x) => acc * x.Key);
+            Logger.Log($"Most common IDs: {string.Join(", ", counts.Select(x => $"{x.Key} ({x.Value})"))} - MUL = {id}", SeverityLevel.Always);
+            return id;
+        }
+
+        protected override long WorkTwoStars_Implementation()
+        {
+            var counts = _inputs
+                .CountBy(x => x)
+                .OrderBy(x => x.Value)
+                .Take(3)
+                .ToList();
+
+            var id = counts.Aggregate(1L, (acc, x) => acc * x.Key);
+            Logger.Log($"Least common IDs: {string.Join(", ", counts.Select(x => $"{x.Key} ({x.Value})"))} - MUL = {id}", SeverityLevel.Always);
+            return id;
         }
     }
 }
