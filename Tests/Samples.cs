@@ -64,5 +64,12 @@ namespace AoC2026_Tests
             TestTwoStars(new AoC2026.Workers.Day03(), GetSamplePath(3, "d"), 6);
             TestTwoStars(new AoC2026.Workers.Day03(), GetSamplePath(3, "f"), 196);
         }
+
+        [Test]
+        public void Sample04()
+        {
+            TestOneStar(new AoC2026.Workers.Day04(), GetSamplePath(4), 16);
+            TestTwoStars(new AoC2026.Workers.Day04(), GetSamplePath(4, "b"), 16);
+        }
     }
 }
