@@ -20,6 +20,12 @@ namespace AoC2026_Tests
             Assert.That(work, Is.EqualTo(expectedResult), $"One Star returned {work}, expected {expectedResult}.");
         }
 
+        private void TestOneStar_String(IWorker worker, string dataPath, string expectedResult)
+        {
+            var work = worker.WorkOneStar_String(dataPath, SeverityLevel.Never);
+            Assert.That(work, Is.EqualTo(expectedResult), $"One Star returned {work}, expected {expectedResult}.");
+        }
+
         private void TestTwoStars(IWorker worker, string dataPath, long expectedResult)
         {
             var work = worker.WorkTwoStars(dataPath, SeverityLevel.Never);
@@ -79,6 +85,12 @@ namespace AoC2026_Tests
             TestOneStar(new AoC2026.Workers.Day06(), GetSamplePath(6), 6);
             TestOneStar(new AoC2026.Workers.Day06(), GetSamplePath(6, "b"), 13);
             //TestTwoStars(new AoC2026.Workers.Day06(), GetSamplePath(6), 0);
+        }
+
+        [Test]
+        public void Sample08()
+        {
+            TestOneStar_String(new AoC2026.Workers.Day08(), GetSamplePath(8), "dceacbed");
         }
     }
 }
