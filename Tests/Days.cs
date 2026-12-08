@@ -75,6 +75,12 @@ namespace AoC2026_Tests
         }
 
         [Test]
+        public void Day07()
+        {
+            TestOneStar_String(new AoC2026.Workers.Day07(), GetDataPath(7), "14174,16656");
+        }
+
+        [Test]
         public void Day08()
         {
             TestOneStar_String(new AoC2026.Workers.Day08(), GetDataPath(8), "wmdjrpqjtwmqrptw");

@@ -94,6 +94,12 @@ namespace AoC2026_Tests
         }
 
         [Test]
+        public void Sample07()
+        {
+            TestOneStar_String(new AoC2026.Workers.Day07(), GetSamplePath(7), "10185,13797");
+        }
+
+        [Test]
         public void Sample08()
         {
             TestOneStar_String(new AoC2026.Workers.Day08(), GetSamplePath(8), "dceacbed");
