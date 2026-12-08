@@ -32,6 +32,12 @@ namespace AoC2026_Tests
             Assert.That(work, Is.EqualTo(expectedResult), $"Two Stars returned {work}, expected {expectedResult}.");
         }
 
+        private void TestTwoStars_String(IWorker worker, string dataPath, string expectedResult)
+        {
+            var work = worker.WorkTwoStars_String(dataPath, SeverityLevel.Never);
+            Assert.That(work, Is.EqualTo(expectedResult), $"Two Stars returned {work}, expected {expectedResult}.");
+        }
+
         [Test]
         public void Sample01()
         {
@@ -91,6 +97,7 @@ namespace AoC2026_Tests
         public void Sample08()
         {
             TestOneStar_String(new AoC2026.Workers.Day08(), GetSamplePath(8), "dceacbed");
+            //TestTwoStars_String(new AoC2026.Workers.Day08(), GetSamplePath(8), "edebcaac");
         }
     }
 }
