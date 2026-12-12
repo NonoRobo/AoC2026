@@ -1,4 +1,5 @@
-﻿using AoCTools.Loggers;
+﻿using AoCTools.Frame.TwoDimensions;
+using AoCTools.Loggers;
 using AoCTools.Workers;
 using NUnit.Framework;
 using System.IO;
@@ -29,6 +30,12 @@ namespace AoC2026_Tests
         private void TestTwoStars(IWorker worker, string dataPath, long expectedResult, SeverityLevel logLevel = SeverityLevel.Always)
         {
             var work = worker.WorkTwoStars(dataPath, logLevel);
+            Assert.That(work, Is.EqualTo(expectedResult), $"Two Stars returned {work}, expected {expectedResult}.");
+        }
+
+        private void TestTwoStars_String(IWorker worker, string dataPath, string expectedResult, SeverityLevel logLevel = SeverityLevel.Always)
+        {
+            var work = worker.WorkTwoStars_String(dataPath, logLevel);
             Assert.That(work, Is.EqualTo(expectedResult), $"Two Stars returned {work}, expected {expectedResult}.");
         }
 
@@ -71,7 +78,15 @@ namespace AoC2026_Tests
         public void Day06()
         {
             TestOneStar(new AoC2026.Workers.Day06(), GetDataPath(6), 770);
-            //TestTwoStars(new AoC2026.Workers.Day06(), GetDataPath(6), 0);
+
+            var worker = new AoC2026.Workers.Day06()
+            {
+                Coord1 = new Coordinates(47, 30),
+                Coord2 = new Coordinates(29, 59),
+                Coord3 = new Coordinates(56, 35),
+                NodeIdToLocate = 2026
+            };
+            TestTwoStars_String(worker, GetDataPath(6), "45,53");
         }
 
         [Test]

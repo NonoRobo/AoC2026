@@ -1,4 +1,5 @@
-﻿using AoCTools.Loggers;
+﻿using AoCTools.Frame.TwoDimensions;
+using AoCTools.Loggers;
 using AoCTools.Workers;
 using NUnit.Framework;
 using System.IO;
@@ -90,7 +91,15 @@ namespace AoC2026_Tests
         {
             TestOneStar(new AoC2026.Workers.Day06(), GetSamplePath(6), 6);
             TestOneStar(new AoC2026.Workers.Day06(), GetSamplePath(6, "b"), 13);
-            //TestTwoStars(new AoC2026.Workers.Day06(), GetSamplePath(6), 0);
+
+            var worker = new AoC2026.Workers.Day06()
+            {
+                Coord1 = new Coordinates(11, 20),
+                Coord2 = new Coordinates(10, 22),
+                Coord3 = new Coordinates(12, 20),
+                NodeIdToLocate = 7
+            };
+            TestTwoStars_String(worker, GetSamplePath(6), "12,22");
         }
 
         [Test]
