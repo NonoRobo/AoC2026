@@ -100,5 +100,11 @@ namespace AoC2026_Tests
         {
             TestOneStar_String(new AoC2026.Workers.Day08(), GetDataPath(8), "wmdjrpqjtwmqrptw");
         }
+
+        [Test]
+        public void DayO9()
+        {
+            TestOneStar(new AoC2026.Workers.Day09(), GetDataPath(9), 8028864417);
+        }
     }
 }

@@ -114,5 +114,13 @@ namespace AoC2026_Tests
             TestOneStar_String(new AoC2026.Workers.Day08(), GetSamplePath(8), "dceacbed");
             //TestTwoStars_String(new AoC2026.Workers.Day08(), GetSamplePath(8), "edebcaac");
         }
+
+        [Test]
+        public void Sample09()
+        {
+            TestOneStar(new AoC2026.Workers.Day09(), GetSamplePath(9, "a"), 290521);
+            TestOneStar(new AoC2026.Workers.Day09(), GetSamplePath(9, "b"), 50104);
+            TestOneStar(new AoC2026.Workers.Day09(), GetSamplePath(9, "c"), 1853455);
+        }
     }
 }
